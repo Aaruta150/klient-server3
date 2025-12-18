@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Мої Завдання</title>
+    <style>
+        table { width: 50%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+    <h1>Список завдань (Веб-інтерфейс)</h1>
+    
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Заголовок</th>
+            <th>Опис</th>
+            <th>Статус</th>
+        </tr>
+        {% for task in tasks %}
+        <tr>
+            <td>{{ task.id }}</td>
+            <td>{{ task.title }}</td>
+            <td>{{ task.description }}</td>
+            <td>{{ "Виконано" if task.is_done else "В процесі" }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
